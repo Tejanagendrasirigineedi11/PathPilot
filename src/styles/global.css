@@ -1,0 +1,208 @@
+/* ─────────────────────────────────────────────────────────────────────────────
+   src/styles/global.css
+
+   HOW THIS FILE IS ORGANIZED:
+   1. CSS Reset & Base
+   2. CSS Custom Properties (design tokens — change colors here)
+   3. Layout (sidebar, main area, topbar)
+   4. Reusable UI components (cards, buttons, badges, inputs)
+   5. Module-specific styles (progress bars, quiz options, timeline, etc.)
+───────────────────────────────────────────────────────────────────────────── */
+
+/* ── 1. Reset & Base ──────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body   { font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; background: #F0F4FF; color: #1e293b; min-height: 100vh; }
+button { cursor: pointer; font-family: inherit; }
+input, textarea, select { font-family: inherit; }
+a      { color: inherit; text-decoration: none; }
+
+/* Scrollbar */
+::-webkit-scrollbar       { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: #f1f5f9; }
+::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 3px; }
+
+/* ── 2. CSS Custom Properties ─────────────────────────────────────────────── */
+:root {
+  --primary:   #1d4ed8;
+  --primary-dark: #1e3a8a;
+  --primary-light: #eff6ff;
+  --green:     #16a34a;
+  --red:       #dc2626;
+  --yellow:    #f59e0b;
+  --purple:    #7c3aed;
+  --gray-50:   #f8fafc;
+  --gray-100:  #f1f5f9;
+  --gray-200:  #e2e8f0;
+  --gray-400:  #94a3b8;
+  --gray-500:  #64748b;
+  --gray-700:  #374151;
+  --gray-900:  #1e293b;
+  --sidebar-w: 220px;
+  --topbar-h:  56px;
+  --radius:    10px;
+  --shadow:    0 1px 3px rgba(0,0,0,.07), 0 1px 2px rgba(0,0,0,.04);
+}
+
+/* ── 3. Layout ────────────────────────────────────────────────────────────── */
+.sidebar {
+  position: fixed; left: 0; top: 0;
+  width: var(--sidebar-w); height: 100vh;
+  background: linear-gradient(160deg, #1e3a8a, #1d4ed8);
+  overflow-y: auto; z-index: 100;
+  display: flex; flex-direction: column; padding-bottom: 16px;
+}
+.sidebar-logo     { padding: 20px 16px 16px; border-bottom: 1px solid rgba(255,255,255,.15); }
+.sidebar-logo h1  { color: #fff; font-size: 1.3rem; font-weight: 700; letter-spacing: -.5px; }
+.sidebar-logo p   { color: #93c5fd; font-size: .72rem; margin-top: 2px; }
+.sidebar-section  { padding: 14px 16px 4px; color: #60a5fa; font-size: .68rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; }
+.nav-item         { display: flex; align-items: center; gap: 10px; padding: 10px 16px; color: #bfdbfe; cursor: pointer; border-left: 3px solid transparent; transition: all .18s; font-size: .85rem; }
+.nav-item:hover   { background: rgba(255,255,255,.1); color: #fff; }
+.nav-item.active  { background: rgba(255,255,255,.15); color: #fff; border-left-color: #60a5fa; font-weight: 600; }
+.sidebar-footer   { margin-top: auto; padding: 16px; border-top: 1px solid rgba(255,255,255,.1); }
+.sidebar-footer .name { color: #bfdbfe; font-size: .75rem; font-weight: 600; }
+.sidebar-footer .degree { color: #60a5fa; font-size: .7rem; margin-top: 2px; }
+
+.main    { margin-left: var(--sidebar-w); min-height: 100vh; }
+.topbar  { background: #fff; border-bottom: 1px solid var(--gray-200); padding: 0 28px; height: var(--topbar-h); display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 50; }
+.topbar h2      { font-size: 1.05rem; font-weight: 700; color: var(--primary-dark); }
+.user-badge     { background: #eff6ff; border: 1px solid #bfdbfe; color: var(--primary); padding: 5px 14px; border-radius: 20px; font-size: .8rem; font-weight: 600; }
+.page-content   { padding: 24px 28px; }
+
+/* ── 4. Reusable Components ───────────────────────────────────────────────── */
+
+/* Card */
+.card          { background: #fff; border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow); border: 1px solid #e8edf5; margin-bottom: 16px; }
+.card-title    { font-size: 1rem; font-weight: 700; color: var(--primary-dark); margin-bottom: 14px; display: flex; align-items: center; gap: 8px; }
+
+/* Grid */
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
+.grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+
+/* Section header */
+.section-header     { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 20px; }
+.section-title      { font-size: 1.25rem; font-weight: 800; color: var(--primary-dark); }
+.section-subtitle   { font-size: .85rem; color: var(--gray-500); margin-top: 3px; }
+
+/* Buttons */
+.btn         { padding: 8px 18px; border-radius: 8px; border: none; font-size: .85rem; font-weight: 600; transition: all .18s; display: inline-flex; align-items: center; gap: 6px; }
+.btn-primary { background: var(--primary); color: #fff; }
+.btn-primary:hover { background: #1e40af; }
+.btn-outline { background: #fff; color: var(--primary); border: 1.5px solid var(--primary); }
+.btn-outline:hover { background: var(--primary-light); }
+.btn-green   { background: var(--green); color: #fff; }
+.btn-green:hover { background: #15803d; }
+.btn-sm      { padding: 5px 12px; font-size: .78rem; }
+.btn:disabled { opacity: .5; cursor: not-allowed; }
+
+/* Inputs */
+.input   { width: 100%; padding: 9px 12px; border: 1.5px solid var(--gray-200); border-radius: 8px; font-size: .87rem; outline: none; transition: border .18s; background: #fafafa; }
+.input:focus { border-color: var(--primary); background: #fff; }
+textarea.input { min-height: 120px; resize: vertical; }
+.select  { width: 100%; padding: 9px 12px; border: 1.5px solid var(--gray-200); border-radius: 8px; font-size: .87rem; outline: none; background: #fafafa; }
+.select:focus { border-color: var(--primary); }
+.label   { font-size: .8rem; font-weight: 600; color: var(--gray-700); margin-bottom: 5px; display: block; }
+
+/* Badges */
+.badge         { display: inline-block; padding: 3px 10px; border-radius: 20px; font-size: .72rem; font-weight: 600; }
+.badge-blue    { background: #dbeafe; color: var(--primary); }
+.badge-green   { background: #dcfce7; color: #166534; }
+.badge-red     { background: #fee2e2; color: #991b1b; }
+.badge-yellow  { background: #fef9c3; color: #854d0e; }
+.badge-purple  { background: #f3e8ff; color: #6b21a8; }
+.badge-gray    { background: var(--gray-100); color: var(--gray-500); }
+
+/* Tags (inline chips) */
+.tag          { display: inline-block; padding: 3px 9px; border-radius: 6px; font-size: .73rem; font-weight: 500; margin: 2px; background: var(--gray-100); color: var(--gray-500); border: 1px solid var(--gray-200); }
+.tag-green    { background: #dcfce7; color: #166534; border-color: #bbf7d0; }
+.tag-red      { background: #fee2e2; color: #991b1b; border-color: #fecaca; }
+.tag-blue     { background: #dbeafe; color: var(--primary); border-color: #bfdbfe; }
+
+/* Tab row */
+.tab-row  { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+.tab      { padding: 8px 16px; border-radius: 8px; cursor: pointer; font-size: .82rem; font-weight: 600; transition: all .18s; border: 1.5px solid transparent; color: var(--gray-500); }
+.tab.active { background: var(--primary); color: #fff; }
+.tab:hover:not(.active) { background: var(--gray-100); }
+
+/* Radio cards (multi-select chips) */
+.radio-card          { padding: 8px 14px; border: 1.5px solid var(--gray-200); border-radius: 8px; cursor: pointer; font-size: .82rem; font-weight: 500; transition: all .18s; color: var(--gray-700); }
+.radio-card:hover    { border-color: #93c5fd; background: var(--primary-light); }
+.radio-card.selected { border-color: var(--primary); background: var(--primary-light); color: var(--primary); font-weight: 600; }
+
+/* Divider */
+.divider { height: 1px; background: var(--gray-100); margin: 16px 0; }
+
+/* Stat card */
+.stat-card    { background: #fff; border-radius: var(--radius); padding: 18px; border: 1px solid #e8edf5; box-shadow: var(--shadow); }
+.stat-num     { font-size: 1.8rem; font-weight: 800; color: var(--primary-dark); }
+.stat-label   { font-size: .78rem; color: var(--gray-500); margin-top: 2px; }
+
+/* ── 5. Module-specific ───────────────────────────────────────────────────── */
+
+/* Progress bar */
+.progress-bar  { height: 8px; background: var(--gray-200); border-radius: 4px; overflow: hidden; }
+.progress-fill { height: 100%; border-radius: 4px; transition: width .6s ease; }
+
+/* Match ring */
+.match-ring {
+  width: 120px; height: 120px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.8rem; font-weight: 800; flex-shrink: 0; border: 6px solid;
+}
+
+/* Skill bars */
+.skill-bar-wrap   { margin-bottom: 12px; }
+.skill-bar-label  { display: flex; justify-content: space-between; margin-bottom: 4px; font-size: .8rem; font-weight: 500; }
+
+/* Roadmap weeks */
+.roadmap-week         { border: 1px solid #e8edf5; border-radius: 10px; padding: 14px; margin-bottom: 10px; transition: all .18s; }
+.roadmap-week:hover   { border-color: #93c5fd; box-shadow: 0 2px 8px rgba(29,78,216,.07); }
+.roadmap-week.done    { border-color: var(--green); background: #f0fdf4; }
+.roadmap-week.current { border-color: var(--primary); background: var(--primary-light); }
+
+/* Gap rows */
+.gap-row       { display: flex; align-items: center; gap: 10px; padding: 9px 14px; border-radius: 8px; margin-bottom: 6px; border: 1px solid #e8edf5; transition: background .15s; }
+.gap-row:hover { background: #fafbff; }
+
+/* Resource cards */
+.resource-card       { border: 1px solid #e8edf5; border-radius: 10px; padding: 14px; transition: all .18s; cursor: pointer; height: 100%; display: flex; flex-direction: column; gap: 6px; }
+.resource-card:hover { border-color: #93c5fd; box-shadow: 0 2px 8px rgba(29,78,216,.08); }
+
+/* Quiz options */
+.quiz-option         { padding: 11px 16px; border: 1.5px solid var(--gray-200); border-radius: 8px; cursor: pointer; font-size: .87rem; transition: all .18s; margin-bottom: 8px; }
+.quiz-option:hover   { border-color: #93c5fd; background: #f8fbff; }
+.quiz-option.correct { border-color: var(--green); background: #dcfce7; color: #166534; }
+.quiz-option.wrong   { border-color: var(--red); background: #fee2e2; color: #991b1b; }
+.quiz-option.selected{ border-color: var(--primary); background: var(--primary-light); }
+
+/* Checklist items */
+.checklist-item       { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 8px; border: 1px solid #e8edf5; margin-bottom: 8px; cursor: pointer; transition: background .15s; }
+.checklist-item:hover { background: #f8fbff; }
+.checklist-item.done  { background: #f0fdf4; border-color: #bbf7d0; }
+.checklist-check      { width: 24px; height: 24px; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: .85rem; flex-shrink: 0; transition: all .18s; }
+
+/* Explanation box */
+.explanation-box { background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 8px; padding: 12px; margin-top: 10px; font-size: .82rem; color: #166534; }
+
+/* Onboarding stepper */
+.step-row    { display: flex; align-items: center; gap: 6px; margin-bottom: 24px; flex-wrap: wrap; }
+.step-dot    { width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: .78rem; font-weight: 700; flex-shrink: 0; }
+.step-label  { font-size: .82rem; }
+
+/* Role result card border */
+.role-result-card { border-left: 4px solid; border-radius: var(--radius); padding: 18px; background: #fff; box-shadow: var(--shadow); margin-bottom: 14px; border-top: 1px solid #e8edf5; border-right: 1px solid #e8edf5; border-bottom: 1px solid #e8edf5; }
+
+/* Responsive */
+@media (max-width: 900px) {
+  .sidebar { width: 60px; }
+  .sidebar-logo p, .nav-item span:last-child, .sidebar-section, .sidebar-footer .degree { display: none; }
+  .sidebar-logo h1 { font-size: 1rem; }
+  .nav-item { justify-content: center; padding: 12px; }
+  .main { margin-left: 60px; }
+  .grid-4 { grid-template-columns: 1fr 1fr; }
+  .grid-3 { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 600px) {
+  .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+  .page-content { padding: 16px; }
+}
